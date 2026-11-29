@@ -42,6 +42,22 @@ function addToCart(id) {
   // ===== TRACKING (day 2): "add_to_cart" =====
   // Available here: product (id, name, brand, category, price), quantity = 1, CURRENCY
 
+  dataLayer.push({ ecommerce: null});
+  dataLayer.push({
+    event: "add_to_cart",
+    ecommerce: {
+      currency: CURRENCY,
+      value: product.price,
+      items: [{
+        item_id: product.id,
+        item_name: product.name,
+        item_brand: product.brand,
+        item_category: product.category,
+        price: product.price,
+        quantity: 1
+      }]
+    }
+  })
   alert(product.name + " wurde in den Warenkorb gelegt.");
 }
 
