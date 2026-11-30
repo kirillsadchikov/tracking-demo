@@ -87,6 +87,25 @@ function renderList() {
 
   // ===== TRACKING (day 2): "view_item_list" =====
   // Available here: PRODUCTS (all products shown in the list), CURRENCY
+
+  dataLayer.push({ ecommerce: null });
+  dataLayer.push({
+    event: "view_item_list",
+    ecommerce: {
+      item_list_id: "all_products",
+      item_list_name: "Alle Produkte",
+      items: PRODUCTS.map((p, i) => ({
+        item_id: p.id,
+        item_name: p.name,
+        item_brand: p.brand,
+        item_category: p.category,
+        price: p.price,
+        index: i
+      }))
+    }
+  });
+
+
 }
 
 function renderProduct() {
@@ -106,6 +125,23 @@ function renderProduct() {
 
   // ===== TRACKING (day 2): "view_item" =====
   // Available here: product, CURRENCY
+
+  dataLayer.push({ ecommerce: null });
+  dataLayer.push({
+    event: "view_item",
+    ecommerce: {
+      currency: CURRENCY,
+      value: product.price,
+      items: [{
+        item_id: product.id,
+        item_name: product.name,
+        item_brand: product.brand,
+        item_category: product.category,
+        price: product.price,
+        quantity: 1
+      }]
+    }
+  });
 }
 
 function renderCart() {
@@ -142,6 +178,24 @@ function renderCheckout() {
   // ===== TRACKING (day 2): "begin_checkout" =====
   // Available here: items, cartTotal(), CURRENCY
 
+  dataLayer.push({ ecommerce: null });
+  dataLayer.push({
+    event: "begin_checkout",
+    ecommerce: {
+      currency: CURRENCY,
+      value: cartTotal(),
+      items: items.map(l => ({
+        item_id: l.product.id,
+        item_name: l.product.name,
+        item_brand: l.product.brand,
+        item_category: l.product.category,
+        price: l.product.price,
+        quantity: l.quantity
+      }))
+    }
+  });
+
+
   document.getElementById("checkout-form").addEventListener("submit", (event) => {
     event.preventDefault();               // the form is not sent anywhere, it is only a demo
     const payment = document.querySelector("input[name=payment]:checked").value;
@@ -172,6 +226,24 @@ function renderThankYou() {
   // ===== TRACKING (day 2): "purchase" =====
   // Available here: order (transaction_id, value, currency, payment_type, items)
   // Think about it: what happens if someone reloads this page? (Hint: double purchases.)
+
+  dataLayer.push({ ecommerce: null });
+  dataLayer.push({
+    event: "purchase",
+    ecommerce: {
+      transaction_id: order.transaction_id,
+      value: order.value,
+      currency: order.currency,
+      items: order.items.map(i => ({
+        item_id: i.id,
+        item_name: i.name,
+        item_brand: i.brand,
+        item_category: i.category,
+        price: i.price,
+        quantity: i.quantity
+      }))
+    }
+  });
 
   localStorage.removeItem("demo_last_order");   // so a reload does not show the same order again
 }
