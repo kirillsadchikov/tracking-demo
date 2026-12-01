@@ -57,7 +57,7 @@ function addToCart(id) {
         quantity: 1
       }]
     }
-  })
+  });
   alert(product.name + " wurde in den Warenkorb gelegt.");
 }
 

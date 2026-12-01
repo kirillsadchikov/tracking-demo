@@ -28,3 +28,6 @@ input[type=text] { width: 100%; padding: 10px; border: 1px solid #d1d5db; border
 .radio label { font-weight: 400; display: inline; margin-right: 16px; }
 footer { text-align: center; color: #6b7280; font-size: 13px; padding: 24px; }
 @media (max-width: 640px) { .product { grid-template-columns: 1fr; } }
+#consent-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+  background: #fff; padding: 16px; border-top: 1px solid #ddd;
+  box-shadow: 0 -2px 10px rgba(0,0,0,.1); }
