@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('consent-accept').onclick = function () {
     localStorage.setItem('demo_consent', 'all');
     grantAll();
+    dataLayer.push({ event: 'consent_granted' });
     bar.remove();
   };
   document.getElementById('consent-reject').onclick = function () {
